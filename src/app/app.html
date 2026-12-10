@@ -1,109 +1,82 @@
-<main
-  #page
-  class="relative z-10 grid h-dvh w-full grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden p-4 font-sans text-shiba-brown sm:p-6"
->
-  <div class="relative" [style.width.px]="cardFrameWidth()" [style.height.px]="cardFrameHeight()">
-    <div
-      class="absolute left-0 top-0 h-[576px] w-[480px] origin-top-left"
-      [style.transform]="'scale(' + cardScale() + ')'"
-    >
-      <article
-        class="profile-card relative h-full w-full rounded-2xl bg-shiba-card shadow-xl ring-1 ring-shiba-sand/25"
-      >
-        <!-- Fixed artboard: 480 × 576 CSS px / 1000 × 1200 design px. -->
-        <!-- Decorative layer: position the tape relative to the card. -->
-        <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-          <img
-            src="/scrapbook/washi.png"
-            alt=""
-            class="absolute -top-[2%] left-[8%] h-[4%] w-[80%] object-cover shadow-sm"
+<main #page class="profile-page">
+  <article class="profile-card">
+    <img class="top-tape" src="/scrapbook/washi.png" alt="" />
+
+    <header class="intro" data-reveal>
+      <div class="brand-stickers">
+        <img
+          class="brand-logo"
+          src="/scrapbook/logo-with-rays.png"
+          width="936"
+          height="1024"
+          alt="Shibabox"
+        />
+        <img
+          class="approved-sticker"
+          src="/scrapbook/approved.png"
+          width="979"
+          height="491"
+          alt="Shiba-approved"
+        />
+      </div>
+
+      <div class="intro-note">
+        <img class="note-paper" src="/scrapbook/intro-note.png" alt="" />
+        <img class="note-clip" src="/scrapbook/note-clip.png" alt="" />
+        <img class="note-star note-star-top" src="/scrapbook/glitter-star.png" alt="" />
+        <img class="note-star note-star-bottom" src="/scrapbook/glitter-star-2.png" alt="" />
+
+        <div class="note-content">
+          <div class="localized-copy">
+            @for (option of languages; track option) {
+              <div [attr.lang]="option" [attr.aria-hidden]="option !== language() ? 'true' : null">
+                <h1>
+                  {{ content[option].introGreeting }} <span class="title-highlight">Shibabox!</span>
+                </h1>
+                <p>{{ content[option].introText }}</p>
+              </div>
+            }
+          </div>
+          <app-language-switch
+            [language]="language()"
+            [label]="copy().languageLabel"
+            (languageChange)="setLanguage($event)"
           />
         </div>
+      </div>
+    </header>
 
-        <!-- Intro group: position and size logo, sticker and note together here. -->
-        <header
-          class="absolute left-[5%] top-[8%] grid h-[50%] w-[90%] grid-cols-[40%_1fr] gap-[4%]"
-          data-reveal
+    <div class="paw-divider" aria-hidden="true"></div>
+
+    <nav class="profile-links" [attr.aria-label]="copy().linksLabel" data-reveal>
+      @for (link of links; track link.key) {
+        <a
+          class="profile-link"
+          [attr.data-link]="link.key"
+          [href]="link.href"
+          [attr.target]="link.external ? '_blank' : null"
+          [attr.rel]="link.external ? 'noopener noreferrer' : null"
         >
-          <!-- Brand group: logo and sticker stay together. -->
-          <div class="flex h-full flex-col items-center gap-3">
-            <img
-              src="/shibabox-logo.png"
-              alt="Shibabox"
-              class="h-auto w-full select-none drop-shadow-sm"
-            />
-            <img
-              src="/scrapbook/approved.png"
-              alt="Shiba-approved"
-              class="h-auto w-[83%] select-none drop-shadow-sm"
-            />
-          </div>
-
-          <!-- Copy group: a quiet background keeps the text readable without competing with it. -->
-          <div
-            class="relative flex min-h-[16.5rem] self-start flex-col rounded-lg bg-white/50 p-5 shadow-sm ring-1 ring-inset ring-shiba-sand/25"
-          >
-            <img
-              src="/scrapbook/glitter-star.png"
-              alt=""
-              class="pointer-events-none absolute -left-6 -top-5 z-[2] w-10 -rotate-12"
-              aria-hidden="true"
-            />
-            <img
-              src="/scrapbook/glitter-star-2.png"
-              alt=""
-              class="pointer-events-none absolute -bottom-5 -right-5 z-[2] w-9 rotate-12"
-              aria-hidden="true"
-            />
-
-            <div class="flex flex-1 flex-col justify-center pb-3">
-              <h1 class="language-copy text-lg font-semibold leading-tight">
-                {{ copy().introTitle }}
-              </h1>
-              <p class="language-copy mt-2 text-xs leading-relaxed text-shiba-brown/75">
-                {{ copy().introText }}
-              </p>
-            </div>
-
-            <!-- The language switch belongs to the copy and follows its local layout. -->
-            <div class="self-end pt-4">
-              <app-language-switch
-                [language]="language()"
-                [label]="copy().languageLabel"
-                (languageChange)="setLanguage($event)"
-              />
-            </div>
-          </div>
-        </header>
-
-        <!-- Link group: reposition all links through this one nav container. -->
-        <nav
-          class="absolute bottom-[4%] left-[5%] right-[5%] flex flex-col gap-2"
-          aria-label="Shibabox links"
-          data-reveal
-        >
-          @for (link of links; track link.key) {
-            <a
-              class="group flex h-[3.75rem] w-full items-center gap-3 rounded-lg bg-white/70 px-5 text-shiba-brown no-underline shadow-sm ring-1 ring-inset ring-shiba-sand/35 transition duration-200 hover:-translate-y-0.5 hover:rotate-0 hover:bg-shiba-honey/20 hover:shadow-md active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shiba-brown"
-              [class]="link.classes"
-              [href]="link.href"
-              [attr.target]="link.external ? '_blank' : null"
-              [attr.rel]="link.external ? 'noopener noreferrer' : null"
-            >
-              <img [src]="link.icon" alt="" class="size-6 shrink-0" aria-hidden="true" />
-              <span class="language-copy min-w-0 flex-1 text-[0.95rem] font-normal leading-tight">
-                {{ link.label[language()] }}
+          <img class="link-tape" [src]="'/scrapbook/tape-' + link.key + '.png'" alt="" />
+          <img class="link-icon" [src]="link.icon" alt="" />
+          <span class="localized-copy link-copy">
+            @for (option of languages; track option) {
+              <span [attr.lang]="option" [attr.aria-hidden]="option !== language() ? 'true' : null">
+                <span class="link-title">{{ link.label[option] }}</span>
+                @if (link.description) {
+                  <span class="link-description">{{ link.description[option] }}</span>
+                }
               </span>
-              <span
-                class="text-lg opacity-60 transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              >
-                ↗
-              </span>
-            </a>
-          }
-        </nav>
-      </article>
+            }
+          </span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+      }
+    </nav>
+
+    <div class="card-decoration">
+      <img class="pattern-tape" src="/scrapbook/tape-shiba.png" width="384" height="56" alt="" />
+      <img class="brand-stamp" src="/scrapbook/brand-stamp.png" alt="" />
     </div>
-  </div>
+  </article>
 </main>
