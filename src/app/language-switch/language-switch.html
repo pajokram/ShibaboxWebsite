@@ -1,6 +1,11 @@
-<div class="language-switch" role="group" [attr.aria-label]="label()">
+<div
+  class="grid grid-cols-2 gap-0.5 rounded-xl border border-[#ca9f73] bg-[#fff7e5] p-0.5"
+  role="group"
+  [attr.aria-label]="label()"
+>
   @for (option of options; track option) {
     <button
+      class="min-h-11 min-w-12 cursor-pointer rounded-lg text-sm font-bold uppercase focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#653416] aria-pressed:bg-[#653416] aria-pressed:text-[#fff7e5]"
       type="button"
       [attr.lang]="option"
       [attr.aria-label]="option === 'de' ? 'Deutsch' : 'English'"

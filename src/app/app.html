@@ -1,18 +1,29 @@
-<main #page class="profile-page">
-  <article class="profile-card">
-    <img class="top-tape" src="/scrapbook/washi.png" alt="" />
+<main
+  #page
+  class="grid min-h-svh items-start justify-items-center px-3 py-8 md:items-center md:px-8 md:py-16"
+>
+  <article
+    class="profile-card relative w-full max-w-3xl rounded-3xl border border-[#fff9eb] bg-[#fff0d6] bg-(image:--paper-texture) bg-size-[150%_150%] bg-center px-4 pt-8 pb-4 shadow-xl shadow-amber-950/20 ring-1 ring-amber-900/15 md:rounded-[3.5rem] md:px-8 md:pt-14 md:pb-8"
+  >
+    <img
+      class="pointer-events-none absolute top-0 left-1/2 w-3/4 -translate-x-1/2 -translate-y-2/3 saturate-125 drop-shadow-md"
+      src="/scrapbook/washi.png"
+      alt=""
+    />
 
-    <header class="intro" data-reveal>
-      <div class="brand-stickers">
+    <header class="grid gap-6 md:grid-cols-5 md:items-center" data-reveal>
+      <div
+        class="grid w-full max-w-72 grid-cols-2 items-end gap-2 justify-self-center md:col-span-2 md:grid-cols-1 md:justify-items-center"
+      >
         <img
-          class="brand-logo"
+          class="h-auto w-full filter-[drop-shadow(2px_0_#fff8e9)_drop-shadow(-2px_0_#fff8e9)_drop-shadow(0_-2px_#fff8e9)_drop-shadow(0_2px_#fff8e9)_drop-shadow(0_4px_3px_#85562d55)] md:w-11/12"
           src="/scrapbook/logo-with-rays.png"
           width="936"
           height="1024"
           alt="Shibabox"
         />
         <img
-          class="approved-sticker"
+          class="mb-2 h-auto w-11/12 -rotate-4 drop-shadow-sm md:mb-0"
           src="/scrapbook/approved.png"
           width="979"
           height="491"
@@ -20,63 +31,129 @@
         />
       </div>
 
-      <div class="intro-note">
-        <img class="note-paper" src="/scrapbook/intro-note.png" alt="" />
-        <img class="note-clip" src="/scrapbook/note-clip.png" alt="" />
-        <img class="note-star note-star-top" src="/scrapbook/glitter-star.png" alt="" />
-        <img class="note-star note-star-bottom" src="/scrapbook/glitter-star-2.png" alt="" />
+      <div class="relative isolate py-5 pr-5 pl-7 md:col-span-3 md:py-8 md:pr-6 md:pl-9">
+        <img
+          class="pointer-events-none absolute inset-0 -z-10 h-full w-full scale-105 drop-shadow-md"
+          src="/scrapbook/intro-note.png"
+          alt=""
+        />
+        <img
+          class="pointer-events-none absolute -top-4 right-10 w-8 rotate-12 drop-shadow-sm md:-top-5 md:right-12 md:w-10"
+          src="/scrapbook/note-clip.png"
+          alt=""
+        />
+        <img
+          class="pointer-events-none absolute -top-3 -left-2 w-8 -rotate-12 drop-shadow-sm md:-top-5 md:-left-4 md:w-12"
+          src="/scrapbook/glitter-star.png"
+          alt=""
+        />
+        <img
+          class="pointer-events-none absolute -right-1 -bottom-3 w-8 rotate-12 drop-shadow-sm md:-bottom-4 md:w-12"
+          src="/scrapbook/glitter-star-2.png"
+          alt=""
+        />
 
-        <div class="note-content">
-          <div class="localized-copy">
-            @for (option of languages; track option) {
-              <div [attr.lang]="option" [attr.aria-hidden]="option !== language() ? 'true' : null">
-                <h1>
-                  {{ content[option].introGreeting }} <span class="title-highlight">Shibabox!</span>
-                </h1>
-                <p>{{ content[option].introText }}</p>
-              </div>
-            }
-          </div>
-          <app-language-switch
-            [language]="language()"
-            [label]="copy().languageLabel"
-            (languageChange)="setLanguage($event)"
-          />
+        <div class="localized-copy grid grid-cols-1">
+          @for (option of languages; track option) {
+            <div
+              class="col-start-1 row-start-1 wrap-anywhere aria-hidden:invisible"
+              [attr.lang]="option"
+              [attr.aria-hidden]="option !== language() ? 'true' : null"
+            >
+              <h1
+                class="text-xl leading-tight font-bold tracking-tight md:text-3xl md:leading-tight"
+              >
+                {{ content[option].introGreeting }}
+                <span
+                  class="underline decoration-wavy decoration-[#efb113] decoration-2 underline-offset-4"
+                  >Shibabox!</span
+                >
+              </h1>
+              <p class="mt-3 text-base leading-snug font-medium md:text-lg md:leading-snug">
+                {{ content[option].introText }}
+              </p>
+            </div>
+          }
         </div>
+        <app-language-switch
+          class="mt-4 flex justify-end"
+          [language]="language()"
+          [label]="copy().languageLabel"
+          (languageChange)="setLanguage($event)"
+        />
       </div>
     </header>
 
-    <div class="paw-divider" aria-hidden="true"></div>
+    <div
+      class="mx-4 mt-4 mb-5 h-7 bg-[url('/scrapbook/paw-divider.png')] bg-size-[auto_100%] bg-center bg-no-repeat md:mx-12 md:mt-6 md:mb-8"
+      aria-hidden="true"
+    ></div>
 
-    <nav class="profile-links" [attr.aria-label]="copy().linksLabel" data-reveal>
+    <nav
+      class="grid gap-4 md:grid-cols-2 md:gap-y-6"
+      [attr.aria-label]="copy().linksLabel"
+      data-reveal
+    >
       @for (link of links; track link.key) {
         <a
-          class="profile-link"
+          class="group relative flex min-h-18 items-center gap-3 rounded-2xl border border-[#bf966a] bg-[#fff2db] bg-(image:--paper-texture) bg-size-[150%_150%] bg-center p-3 shadow-md shadow-amber-950/15 transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#653416] data-[link=shop]:min-h-20 data-[link=shop]:bg-[#ffebc5] motion-reduce:transition-none md:min-h-22 md:p-4 md:data-[link=shop]:col-span-full md:data-[link=shop]:min-h-24"
           [attr.data-link]="link.key"
           [href]="link.href"
           [attr.target]="link.external ? '_blank' : null"
           [attr.rel]="link.external ? 'noopener noreferrer' : null"
         >
-          <img class="link-tape" [src]="'/scrapbook/tape-' + link.key + '.png'" alt="" />
-          <img class="link-icon" [src]="link.icon" alt="" />
-          <span class="localized-copy link-copy">
+          <img
+            class="pointer-events-none absolute top-0 left-4 w-12 -translate-y-1/2 rotate-3 group-data-[link=email]:-rotate-3 group-data-[link=shop]:-rotate-6 md:left-1/2 md:w-20 md:group-data-[link=shop]:left-12"
+            [src]="'/scrapbook/tape-' + link.key + '.png'"
+            alt=""
+          />
+          <img
+            class="w-10 shrink-0 px-1 md:w-12 md:group-data-[link=shop]:mx-3 md:group-data-[link=shop]:w-16"
+            [src]="link.icon"
+            alt=""
+          />
+          <span
+            class="localized-copy grid min-w-0 flex-1 grid-cols-1 md:group-data-[link=shop]:border-l-2 md:group-data-[link=shop]:border-[#b9926d] md:group-data-[link=shop]:pl-5"
+          >
             @for (option of languages; track option) {
-              <span [attr.lang]="option" [attr.aria-hidden]="option !== language() ? 'true' : null">
-                <span class="link-title">{{ link.label[option] }}</span>
+              <span
+                class="col-start-1 row-start-1 wrap-anywhere aria-hidden:invisible"
+                [attr.lang]="option"
+                [attr.aria-hidden]="option !== language() ? 'true' : null"
+              >
+                <span
+                  class="block text-lg leading-tight font-bold tracking-tight group-data-[link=shop]:text-xl md:text-2xl md:group-data-[link=shop]:text-3xl"
+                  >{{ link.label[option] }}</span
+                >
                 @if (link.description) {
-                  <span class="link-description">{{ link.description[option] }}</span>
+                  <span
+                    class="mt-1 block text-sm leading-tight group-data-[link=shop]:text-balance md:text-base md:leading-tight"
+                    >{{ link.description[option] }}</span
+                  >
                 }
               </span>
             }
           </span>
-          <span class="link-arrow" aria-hidden="true">↗</span>
+          <span
+            class="grid size-7 shrink-0 place-items-center rounded-full bg-[#efd9b7] text-lg leading-none md:size-8 md:text-xl"
+            aria-hidden="true"
+            >↗</span
+          >
         </a>
       }
     </nav>
 
-    <div class="card-decoration">
-      <img class="pattern-tape" src="/scrapbook/tape-shiba.png" width="384" height="56" alt="" />
-      <img class="brand-stamp" src="/scrapbook/brand-stamp.png" alt="" />
+    <div
+      class="pointer-events-none mx-4 mt-4 flex items-center justify-between gap-4 md:mx-10 md:-mb-10"
+    >
+      <img
+        class="h-auto w-2/3 rotate-1 drop-shadow-sm"
+        src="/scrapbook/tape-shiba.png"
+        width="384"
+        height="56"
+        alt=""
+      />
+      <img class="w-12 rotate-11 md:w-24" src="/scrapbook/brand-stamp.png" alt="" />
     </div>
   </article>
 </main>
